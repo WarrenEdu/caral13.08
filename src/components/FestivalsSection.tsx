@@ -38,7 +38,7 @@ const FestivalsSection = () => {
             <img 
               src="/src/assets/trama-experiencias.svg" 
               alt="Decoración izquierda" 
-              className="w-32 h-8 object-contain"
+              className="w-48 h-12 object-contain"
             />
             <h2 className="text-4xl font-bold text-chachapoyas-brown-dark mx-8 font-barlow whitespace-nowrap">
               FESTIVIDADES
@@ -46,7 +46,7 @@ const FestivalsSection = () => {
             <img 
               src="/src/assets/trama-experiencias.svg" 
               alt="Decoración derecha" 
-              className="w-32 h-8 object-contain scale-x-[-1]"
+              className="w-48 h-12 object-contain scale-x-[-1]"
             />
           </div>
           <p className="text-lg text-chachapoyas-beige-light/80 max-w-2xl mx-auto font-barlow">
