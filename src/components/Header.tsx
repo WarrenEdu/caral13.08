@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Search, Globe, User, Facebook, Instagram, Twitter, MessageCircle, Youtube, Menu, X, Building2, BookOpen, Route, Brain, FileText, Store, BarChart3, ChevronLeft, ChevronRight } from "lucide-react";
+import { Search, Globe, User, Facebook, Instagram, Twitter, MessageCircle, Youtube, Menu, X, Building2, BookOpen, Route, Brain, FileText, Store, BarChart3, ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
 
 // Mock para la función de traducción, asumiendo que usarás i18next o similar
 const t = (key) => {
@@ -24,7 +24,7 @@ const t = (key) => {
   return translations[key] || key; // Retorna la traducción o la clave si no se encuentra
 };
 
-// Definición de los elementos del menú (para el menú hamburguesa móvil)
+// Definición de los elementos del menú (compartido para móvil y escritorio)
 const menuItems = [
   {
     title: t('nav.institucional'),
@@ -114,7 +114,7 @@ const bannerImages = [
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSubMenu, setActiveSubMenu] = useState(null);
+  const [activeSubMenu, setActiveSubMenu] = useState(null); // Para submenús móviles
   const [currentBannerIndex, setCurrentBannerIndex] = useState(0);
 
   // Efecto para controlar el cambio de estilo al hacer scroll
@@ -157,13 +157,13 @@ const Header = () => {
     );
   };
 
-  // Función para alternar la visibilidad del menú hamburguesa
+  // Función para alternar la visibilidad del menú hamburguesa (móvil)
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
     setActiveSubMenu(null); // Reiniciar submenús al cerrar/abrir el menú principal
   };
 
-  // Función para alternar la visibilidad de los submenús
+  // Función para alternar la visibilidad de los submenús (móvil)
   const toggleSubMenu = (title) => {
     setActiveSubMenu(activeSubMenu === title ? null : title);
   };
@@ -187,21 +187,39 @@ const Header = () => {
 
         {/* Menú de navegación para escritorio (visible en pantallas grandes) */}
         <div className="hidden lg:flex items-center space-x-6">
-          <a href="#" className={`font-barlow font-medium transition-colors ${scrolled ? 'text-chachapoyas-brown-dark hover:text-chachapoyas-brown-reddish' : 'text-chachapoyas-beige-light hover:text-chachapoyas-golden'}`}>
-            Sobre la región
-          </a>
-          <a href="#" className={`font-barlow font-medium transition-colors ${scrolled ? 'text-chachapoyas-brown-dark hover:text-chachapoyas-brown-reddish' : 'text-chachapoyas-beige-light hover:text-chachapoyas-golden'}`}>
-            Destinos
-          </a>
-          <a href="#" className={`font-barlow font-medium transition-colors ${scrolled ? 'text-chachapoyas-brown-dark hover:text-chachapoyas-brown-reddish' : 'text-chachapoyas-beige-light hover:text-chachapoyas-golden'}`}>
-            Experiencias
-          </a>
-          <a href="#" className={`font-barlow font-medium transition-colors ${scrolled ? 'text-chachapoyas-brown-dark hover:text-chachapoyas-brown-reddish' : 'text-chachapoyas-beige-light hover:text-chachapoyas-golden'}`}>
-            ¿Cómo llegar?
-          </a>
-          <a href="#" className={`font-barlow font-medium transition-colors ${scrolled ? 'text-chachapoyas-brown-dark hover:text-chachapoyas-brown-reddish' : 'text-chachapoyas-beige-light hover:text-chachapoyas-golden'}`}>
-            Servicios turísticos
-          </a>
+          {menuItems.map((item, index) => (
+            <div key={index} className="relative group">
+              {item.items ? (
+                <>
+                  <a
+                    href="#" // Puedes hacer que el enlace principal sea navegable si no tiene submenús, o un '#' si solo es un disparador
+                    className={`flex items-center font-barlow font-medium transition-colors py-2 ${scrolled ? 'text-chachapoyas-brown-dark hover:text-chachapoyas-brown-reddish' : 'text-chachapoyas-beige-light hover:text-chachapoyas-golden'}`}
+                  >
+                    {item.title} <ChevronDown size={14} className="ml-1 transition-transform duration-200 group-hover:rotate-180" />
+                  </a>
+                  {/* Submenú desplegable */}
+                  <div className="absolute left-0 mt-2 w-48 bg-chachapoyas-beige-light rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform scale-95 group-hover:scale-100 origin-top">
+                    {item.items.map((subItem, subIndex) => (
+                      <a
+                        key={subIndex}
+                        href={subItem.href}
+                        className="block px-4 py-2 text-sm text-chachapoyas-brown-dark hover:bg-chachapoyas-brown-sand hover:text-chachapoyas-beige-light font-barlow"
+                      >
+                        {subItem.title}
+                      </a>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <a
+                  href={item.href}
+                  className={`font-barlow font-medium transition-colors py-2 ${scrolled ? 'text-chachapoyas-brown-dark hover:text-chachapoyas-brown-reddish' : 'text-chachapoyas-beige-light hover:text-chachapoyas-golden'}`}
+                >
+                  {item.title}
+                </a>
+              )}
+            </div>
+          ))}
 
           {/* Iconos de idioma, búsqueda e iniciar sesión para escritorio */}
           <div className="flex items-center space-x-3 border-l border-chachapoyas-brown-sand pl-6">
