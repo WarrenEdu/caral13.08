@@ -18,7 +18,20 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				barlow: ['Barlow', 'sans-serif'],
+			},
 			colors: {
+				// Colores específicos Chachapoyas
+				'chachapoyas': {
+					'brown-medium': 'hsl(var(--chachapoyas-brown-medium))',
+					'beige-light': 'hsl(var(--chachapoyas-beige-light))',
+					'brown-dark': 'hsl(var(--chachapoyas-brown-dark))',
+					'brown-reddish': 'hsl(var(--chachapoyas-brown-reddish))',
+					'brown-sand': 'hsl(var(--chachapoyas-brown-sand))',
+					'golden': 'hsl(var(--chachapoyas-golden))',
+				},
+				// Sistema base
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
