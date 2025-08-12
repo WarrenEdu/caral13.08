@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 48">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #FF441F;
+        stroke-miterlimit: 10;
+        stroke-width: 2.14px;
+      }
+
+      .cls-2 {
+        fill: #FF441F;
+      }
+    </style>
+  </defs>
+  <polygon class="cls-1" points="40.13 1.82 9.86 23.51 40.13 45.2 70.4 23.51 40.13 1.82"/>
+  <polygon class="cls-1" points="104.75 1.82 74.49 23.51 104.75 45.2 135.02 23.51 104.75 1.82"/>
+  <polygon class="cls-1" points="169.38 1.82 139.11 23.51 169.38 45.2 199.64 23.51 169.38 1.82"/>
+  <polygon class="cls-1" points="234 1.82 203.73 23.51 234 45.2 264.27 23.51 234 1.82"/>
+  <polygon class="cls-1" points="298.62 1.82 268.36 23.51 298.62 45.2 328.89 23.51 298.62 1.82"/>
+  <polygon class="cls-1" points="363.25 1.82 332.98 23.51 363.25 45.2 393.51 23.51 363.25 1.82"/>
+  <polygon class="cls-1" points="427.87 1.82 397.6 23.51 427.87 45.2 458.14 23.51 427.87 1.82"/>
+  <polygon class="cls-2" points="40.17 11.39 23.93 23.03 40.17 34.67 56.4 23.03 40.17 11.39"/>
+  <polygon class="cls-2" points="104.68 11.39 88.44 23.03 104.68 34.67 120.91 23.03 104.68 11.39"/>
+  <polygon class="cls-2" points="169.05 11.39 152.82 23.03 169.05 34.67 185.29 23.03 169.05 11.39"/>
+  <polygon class="cls-2" points="234 11.39 217.76 23.03 234 34.67 250.24 23.03 234 11.39"/>
+  <polygon class="cls-2" points="298.62 11.39 282.39 23.03 298.62 34.67 314.86 23.03 298.62 11.39"/>
+  <polygon class="cls-2" points="363.25 11.39 347.01 23.03 363.25 34.67 379.48 23.03 363.25 11.39"/>
+  <polygon class="cls-2" points="427.87 11.39 411.63 23.03 427.87 34.67 444.11 23.03 427.87 11.39"/>
+</svg>

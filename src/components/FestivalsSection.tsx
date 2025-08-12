@@ -34,9 +34,21 @@ const FestivalsSection = () => {
       <div className="container mx-auto px-4">
         {/* Título de sección */}
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-chachapoyas-brown-dark mb-6 font-barlow">
-            FESTIVIDADES
-          </h2>
+          <div className="flex items-center justify-center mb-6">
+            <img 
+              src="/src/assets/trama-experiencias.svg" 
+              alt="Decoración izquierda" 
+              className="w-32 h-8 object-contain"
+            />
+            <h2 className="text-4xl font-bold text-chachapoyas-brown-dark mx-8 font-barlow whitespace-nowrap">
+              FESTIVIDADES
+            </h2>
+            <img 
+              src="/src/assets/trama-experiencias.svg" 
+              alt="Decoración derecha" 
+              className="w-32 h-8 object-contain scale-x-[-1]"
+            />
+          </div>
           <p className="text-lg text-chachapoyas-beige-light/80 max-w-2xl mx-auto font-barlow">
             Las festividades en Mundo Chachapoyas celebran la cultura, tradiciones locales y fervor religioso.
           </p>

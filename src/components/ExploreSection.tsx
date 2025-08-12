@@ -75,9 +75,21 @@ const ExploreSection = () => {
         
         {/* Título principal */}
         <div className="text-center mb-12">
-          <h3 className="text-5xl font-bold text-chachapoyas-brown-dark mb-4 font-barlow">
-            EXPLORA NUEVAS EXPERIENCIAS
-          </h3>
+          <div className="flex items-center justify-center mb-4">
+            <img 
+              src="/src/assets/trama-experiencias.svg" 
+              alt="Decoración izquierda" 
+              className="w-32 h-8 object-contain"
+            />
+            <h3 className="text-5xl font-bold text-chachapoyas-brown-dark mx-8 font-barlow whitespace-nowrap">
+              EXPLORA NUEVAS EXPERIENCIAS
+            </h3>
+            <img 
+              src="/src/assets/trama-experiencias.svg" 
+              alt="Decoración derecha" 
+              className="w-32 h-8 object-contain scale-x-[-1]"
+            />
+          </div>
           <p className="text-xl text-chachapoyas-beige-light/80 font-barlow">
             Explora la naturaleza, vive la aventura
           </p>

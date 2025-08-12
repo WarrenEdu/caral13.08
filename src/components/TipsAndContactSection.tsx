@@ -43,9 +43,21 @@ const TipsAndContactSection = () => {
       <div className="bg-chachapoyas-brown-sand/30 py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto">
-            <h2 className="text-4xl font-bold text-chachapoyas-brown-dark text-center mb-12 font-barlow">
-              VIAJE A UN MUNDO DE EXPERIENCIAS
-            </h2>
+            <div className="flex items-center justify-center mb-12">
+              <img 
+                src="/src/assets/trama-experiencias.svg" 
+                alt="Decoración izquierda" 
+                className="w-32 h-8 object-contain"
+              />
+              <h2 className="text-4xl font-bold text-chachapoyas-brown-dark mx-8 font-barlow whitespace-nowrap">
+                VIAJE A UN MUNDO DE EXPERIENCIAS
+              </h2>
+              <img 
+                src="/src/assets/trama-experiencias.svg" 
+                alt="Decoración derecha" 
+                className="w-32 h-8 object-contain scale-x-[-1]"
+              />
+            </div>
             
             <form className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
