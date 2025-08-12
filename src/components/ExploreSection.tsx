@@ -32,8 +32,13 @@ const ExploreSection = () => {
   ];
 
   return (
-    <section className="py-16 bg-background">
-      <div className="container mx-auto px-4">
+    <section className="py-16 bg-background relative overflow-hidden">
+      {/* Imagen de fondo */}
+      <div 
+        className="absolute inset-0 opacity-5"
+        style={{ backgroundImage: `url(/src/assets/trama-background.svg)`, backgroundRepeat: 'repeat', backgroundSize: '200px' }}
+      ></div>
+      <div className="container mx-auto px-4 relative z-10">
         {/* Título de sección */}
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-chachapoyas-brown-dark mb-6 font-barlow">

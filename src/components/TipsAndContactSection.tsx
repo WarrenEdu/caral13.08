@@ -47,7 +47,7 @@ const TipsAndContactSection = () => {
               <img 
                 src="/src/assets/trama-experiencias.svg" 
                 alt="Decoración izquierda" 
-                className="w-48 h-12 object-contain"
+                className="w-64 h-16 object-contain"
               />
               <h2 className="text-4xl font-bold text-chachapoyas-brown-dark mx-8 font-barlow whitespace-nowrap">
                 VIAJE A UN MUNDO DE EXPERIENCIAS
@@ -55,7 +55,7 @@ const TipsAndContactSection = () => {
               <img 
                 src="/src/assets/trama-experiencias.svg" 
                 alt="Decoración derecha" 
-                className="w-48 h-12 object-contain scale-x-[-1]"
+                className="w-64 h-16 object-contain scale-x-[-1]"
               />
             </div>
             
