@@ -84,7 +84,7 @@ const ExploreSection = () => {
             <img 
               src="/src/assets/trama-experiencias.svg" 
               alt="Decoración izquierda" 
-              className="w-48 h-12 object-contain"
+              className="w-72 h-18 object-contain"
             />
             <h3 className="text-5xl font-bold text-chachapoyas-brown-dark mx-8 font-barlow whitespace-nowrap">
               EXPLORA NUEVAS EXPERIENCIAS
@@ -92,7 +92,7 @@ const ExploreSection = () => {
             <img 
               src="/src/assets/trama-experiencias.svg" 
               alt="Decoración derecha" 
-              className="w-48 h-12 object-contain scale-x-[-1]"
+              className="w-72 h-18 object-contain scale-x-[-1]"
             />
           </div>
           <p className="text-xl text-chachapoyas-beige-light/80 font-barlow">
