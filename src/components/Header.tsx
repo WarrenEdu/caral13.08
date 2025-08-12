@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Search, Globe, User, Facebook, Instagram, Twitter, MessageCircle, Youtube, Menu, X, Building2, BookOpen, Route, Brain, FileText, Store, BarChart3 } from "lucide-react";
-import heroImage from "@/assets/chachapoyas-hero-banner.jpg"; // Asegúrate de que esta ruta de imagen sea accesible
+import { Search, Globe, User, Facebook, Instagram, Twitter, MessageCircle, Youtube, Menu, X, Building2, BookOpen, Route, Brain, FileText, Store, BarChart3, ChevronLeft, ChevronRight } from "lucide-react";
 
 // Mock para la función de traducción, asumiendo que usarás i18next o similar
 const t = (key) => {
@@ -25,7 +24,7 @@ const t = (key) => {
   return translations[key] || key; // Retorna la traducción o la clave si no se encuentra
 };
 
-// Definición de los elementos del menú
+// Definición de los elementos del menú (para el menú hamburguesa móvil)
 const menuItems = [
   {
     title: t('nav.institucional'),
@@ -53,10 +52,10 @@ const menuItems = [
     items: [
       { title: t('nav.horarios_tarifas'), href: '/ruta/horarios-tarifas' },
       { title: t('nav.viajes_culturales'), href: '/ruta/viajes-culturales' },
-      { title: t('nav.ciudad_sagrada'), href: '/ruta/ciudad-sagrada' },
-      { title: t('nav.aspero'), href: '/ruta/aspero' },
-      { title: t('nav.vichama'), href: '/ruta/vichama' },
-      { title: t('nav.penico'), href: '/ruta/penico' },
+      { title: 'Ciudad Sagrada', href: '/ruta/ciudad-sagrada' },
+      { title: 'Áspero', href: '/ruta/aspero' },
+      { title: 'Vichama', href: '/ruta/vichama' },
+      { title: 'Peñico', href: '/ruta/penico' },
     ]
   },
   {
@@ -105,10 +104,18 @@ const menuItems = [
   }
 ];
 
+// URLs de las imágenes para el carrusel del banner
+const bannerImages = [
+  "https://nesweip.com/boceto_larco/imagenes/PE%C3%91ICO_BANNER.jpg",
+  "https://nesweip.com/boceto_larco/imagenes/%C3%81SPERO_BANNER.jpg",
+  "https://nesweip.com/boceto_larco/imagenes/VICHAMA-BANNER.jpg",
+];
+
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSubMenu, setActiveSubMenu] = useState(null); // Para controlar submenús abiertos
+  const [activeSubMenu, setActiveSubMenu] = useState(null);
+  const [currentBannerIndex, setCurrentBannerIndex] = useState(0);
 
   // Efecto para controlar el cambio de estilo al hacer scroll
   useEffect(() => {
@@ -127,6 +134,29 @@ const Header = () => {
     };
   }, []);
 
+  // Efecto para el carrusel automático
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentBannerIndex((prevIndex) =>
+        (prevIndex + 1) % bannerImages.length
+      );
+    }, 5000); // Cambia de imagen cada 5 segundos
+
+    return () => clearInterval(interval);
+  }, [bannerImages.length]);
+
+  // Función para ir a la siguiente imagen del carrusel
+  const goToNextBanner = () => {
+    setCurrentBannerIndex((prevIndex) => (prevIndex + 1) % bannerImages.length);
+  };
+
+  // Función para ir a la imagen anterior del carrusel
+  const goToPrevBanner = () => {
+    setCurrentBannerIndex((prevIndex) =>
+      (prevIndex - 1 + bannerImages.length) % bannerImages.length
+    );
+  };
+
   // Función para alternar la visibilidad del menú hamburguesa
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -140,34 +170,72 @@ const Header = () => {
 
   return (
     <header className="relative w-full">
-      {/* Barra de navegación superior con Logo y Menú Hamburguesa */}
+      {/* Barra de navegación superior con Logo y Menú */}
       <nav
-        className={`fixed top-0 left-0 w-full z-20 py-4 px-8 flex items-center justify-between transition-all duration-300 ${
+        className={`fixed top-0 left-0 w-full z-20 py-4 px-8 flex items-center justify-between transition-all duration-300 rounded-b-lg ${
           scrolled ? "bg-chachapoyas-beige-light shadow-lg" : "bg-transparent"
         }`}
       >
-        {/* Logo "MUNDO CHACHAPOYAS" */}
-        <div className="flex items-center space-x-2">
-          <span className={`font-barlow text-2xl font-bold ${scrolled ? 'text-chachapoyas-brown-dark' : 'text-chachapoyas-beige-light'}`}>MUNDO</span>
-          <span className={`font-barlow text-2xl ${scrolled ? 'text-chachapoyas-brown-dark' : 'text-chachapoyas-beige-light'}`}>CHACHAPOYAS</span>
+        {/* Logo de imagen */}
+        <div className="flex items-center">
+          <img
+            src="https://nesweip.com/boceto_larco/imagenes/LOGOTIPO-ZAC.png"
+            alt="Mundo Chachapoyas Logo"
+            className="h-10 w-auto" // Ajusta el tamaño del logo
+          />
         </div>
 
-        {/* Botón de menú hamburguesa (visible en todas las pantallas) */}
+        {/* Menú de navegación para escritorio (visible en pantallas grandes) */}
+        <div className="hidden lg:flex items-center space-x-6">
+          <a href="#" className={`font-barlow font-medium transition-colors ${scrolled ? 'text-chachapoyas-brown-dark hover:text-chachapoyas-brown-reddish' : 'text-chachapoyas-beige-light hover:text-chachapoyas-golden'}`}>
+            Sobre la región
+          </a>
+          <a href="#" className={`font-barlow font-medium transition-colors ${scrolled ? 'text-chachapoyas-brown-dark hover:text-chachapoyas-brown-reddish' : 'text-chachapoyas-beige-light hover:text-chachapoyas-golden'}`}>
+            Destinos
+          </a>
+          <a href="#" className={`font-barlow font-medium transition-colors ${scrolled ? 'text-chachapoyas-brown-dark hover:text-chachapoyas-brown-reddish' : 'text-chachapoyas-beige-light hover:text-chachapoyas-golden'}`}>
+            Experiencias
+          </a>
+          <a href="#" className={`font-barlow font-medium transition-colors ${scrolled ? 'text-chachapoyas-brown-dark hover:text-chachapoyas-brown-reddish' : 'text-chachapoyas-beige-light hover:text-chachapoyas-golden'}`}>
+            ¿Cómo llegar?
+          </a>
+          <a href="#" className={`font-barlow font-medium transition-colors ${scrolled ? 'text-chachapoyas-brown-dark hover:text-chachapoyas-brown-reddish' : 'text-chachapoyas-beige-light hover:text-chachapoyas-golden'}`}>
+            Servicios turísticos
+          </a>
+
+          {/* Iconos de idioma, búsqueda e iniciar sesión para escritorio */}
+          <div className="flex items-center space-x-3 border-l border-chachapoyas-brown-sand pl-6">
+            <button className={`flex items-center space-x-1 transition-colors ${scrolled ? 'text-chachapoyas-brown-dark hover:text-chachapoyas-brown-reddish' : 'text-chachapoyas-beige-light hover:text-chachapoyas-golden'}`}>
+              <Globe size={16} />
+              <span className="font-barlow text-sm">ES</span>
+            </button>
+            <span className={`font-barlow ${scrolled ? 'text-chachapoyas-brown-sand' : 'text-chachapoyas-beige-light'}`}>|</span>
+            <button className={`transition-colors ${scrolled ? 'text-chachapoyas-brown-dark hover:text-chachapoyas-brown-reddish' : 'text-chachapoyas-beige-light hover:text-chachapoyas-golden'}`}>
+              <span className="font-barlow text-sm">EN</span>
+            </button>
+            <button className={`transition-colors ${scrolled ? 'text-chachapoyas-brown-dark hover:text-chachapoyas-brown-reddish' : 'text-chachapoyas-beige-light hover:text-chachapoyas-golden'}`}>
+              <Search size={18} />
+            </button>
+            <a href="#" className={`font-barlow font-medium transition-colors ${scrolled ? 'text-chachapoyas-brown-dark hover:text-chachapoyas-brown-reddish' : 'text-chachapoyas-beige-light hover:text-chachapoyas-golden'}`}>
+              Iniciar sesión
+            </a>
+          </div>
+        </div>
+
+        {/* Botón de menú hamburguesa (visible en pantallas pequeñas) */}
         <button
           onClick={toggleMenu}
-          className={`p-2 rounded-md ${scrolled ? 'text-chachapoyas-brown-dark' : 'text-chachapoyas-beige-light'} hover:text-chachapoyas-brown-reddish transition-colors`}
+          className={`lg:hidden p-2 rounded-md ${scrolled ? 'text-chachapoyas-brown-dark' : 'text-chachapoyas-beige-light'} hover:text-chachapoyas-brown-reddish transition-colors`}
         >
           {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
-
-        {/* El menú de navegación de escritorio original se ha eliminado para usar el menú hamburguesa como principal */}
       </nav>
 
-      {/* Menú desplegable lateral (sidebar) */}
+      {/* Menú desplegable lateral (sidebar) para móvil */}
       <div
         className={`fixed top-0 right-0 h-full w-full max-w-xs bg-chachapoyas-brown-dark z-30 transform transition-transform duration-300 ${
           isMenuOpen ? "translate-x-0" : "translate-x-full"
-        } overflow-y-auto`} // Siempre visible, pero escondido por translate-x-full
+        } overflow-y-auto`}
       >
         <div className="flex justify-end p-6">
           <button onClick={toggleMenu} className="text-chachapoyas-beige-light hover:text-chachapoyas-brown-reddish">
@@ -188,7 +256,6 @@ const Header = () => {
                         {item.icon && <item.icon size={20} className="mr-3" />}
                         {item.title}
                       </span>
-                      {/* Icono de flecha para indicar submenú */}
                       <span className={`text-chachapoyas-beige-light transition-transform duration-200 ${activeSubMenu === item.title ? 'rotate-180' : ''}`}>
                         ▼
                       </span>
@@ -200,7 +267,7 @@ const Header = () => {
                             <a
                               href={subItem.href}
                               className="block text-chachapoyas-brown-sand hover:text-chachapoyas-golden font-barlow text-base"
-                              onClick={() => setIsMenuOpen(false)} // Cerrar menú al hacer clic en un enlace
+                              onClick={() => setIsMenuOpen(false)}
                             >
                               {subItem.title}
                             </a>
@@ -213,7 +280,7 @@ const Header = () => {
                   <a
                     href={item.href}
                     className="flex items-center text-chachapoyas-beige-light hover:text-chachapoyas-golden font-barlow text-lg py-2"
-                    onClick={() => setIsMenuOpen(false)} // Cerrar menú al hacer clic en un enlace
+                    onClick={() => setIsMenuOpen(false)}
                   >
                     {item.icon && <item.icon size={20} className="mr-3" />}
                     {item.title}
@@ -223,7 +290,7 @@ const Header = () => {
             ))}
           </ul>
 
-          {/* Iconos de idioma, búsqueda e iniciar sesión dentro del menú hamburguesa */}
+          {/* Iconos de idioma, búsqueda e iniciar sesión dentro del menú hamburguesa para móvil */}
           <div className="mt-8 pt-6 border-t border-chachapoyas-brown-sand">
             <div className="flex items-center space-x-4 mb-4">
               <button className="flex items-center space-x-1 text-chachapoyas-beige-light hover:text-chachapoyas-brown-reddish transition-colors">
@@ -246,57 +313,76 @@ const Header = () => {
         </nav>
       </div>
 
-      {/* Sección principal del banner */}
-      <div className="relative h-[80vh] overflow-hidden pt-[72px]"> {/* Se añadió padding-top para la barra de navegación fija */}
-        <img
-          src={heroImage}
-          alt="Ruinas de Chachapoyas en paisaje natural"
-          className="w-full h-full object-cover"
-        />
+      {/* Sección principal del banner con carrusel */}
+      <div className="relative h-[80vh] overflow-hidden pt-[72px]">
+        {bannerImages.map((image, index) => (
+          <img
+            key={index}
+            src={image}
+            alt={`Banner imagen ${index + 1}`}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
+              index === currentBannerIndex ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        ))}
 
         {/* Capa oscura */}
         <div className="absolute inset-0 bg-black/30"></div>
+
+        {/* Controles de navegación del carrusel */}
+        <button
+          onClick={goToPrevBanner}
+          className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full z-10 hover:bg-black/70 transition-colors"
+        >
+          <ChevronLeft size={24} />
+        </button>
+        <button
+          onClick={goToNextBanner}
+          className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full z-10 hover:bg-black/70 transition-colors"
+        >
+          <ChevronRight size={24} />
+        </button>
 
         {/* Contenido del banner */}
         <div className="absolute inset-0 flex items-center">
           <div className="container mx-auto px-4 flex justify-between items-end h-full">
             <div className="max-w-2xl pb-20">
               <h1 className="text-5xl md:text-6xl font-bold text-chachapoyas-golden font-barlow leading-tight">
-                ¡DONDE LA NATURALEZA
+                LA ZONA ARQUEOLÓGICA CARAL
               </h1>
               <h1 className="text-5xl md:text-6xl font-bold text-chachapoyas-beige-light mb-6 font-barlow leading-tight">
-                ABRAZA LA HISTORIA!
-              </h1>
+                PATRIMONIO DE LA HUMANIDAD
+              </h1> {/* Puedes ajustar este subtítulo si deseas */}
               <Button className="bg-chachapoyas-brown-reddish hover:bg-chachapoyas-brown-reddish/90 text-chachapoyas-beige-light px-8 py-3 text-lg font-barlow rounded-md">
                 Ver más <span className="ml-2">→</span>
               </Button>
-              {/* Nuevo contenido de texto debajo del botón */}
+              {/* Nuevo contenido de texto descriptivo sobre Caral */}
               <div className="mt-8">
-                <p className="text-chachapoyas-beige-light font-barlow text-sm mb-2">
-                  Herencia cultural y tradicional
-                </p>
                 <p className="text-chachapoyas-beige-light font-barlow text-base">
-                  Explora nuestras tradiciones, historia y costumbres únicas <br />
-                  que han forjado nuestra identidad. Descubre la riqueza de <br />
-                  nuestra herencia cultural y las historias que nos distinguen.
+                  Descubre Caral, la civilización más antigua de América. <br />
+                  Un tesoro milenario que nos conecta con los orígenes de <br />
+                  nuestra historia y cultura en un entorno natural impresionante.
                 </p>
               </div>
             </div>
 
-            {/* Miniaturas de imagen en la parte inferior derecha */}
+            {/* Miniaturas de imagen en la parte inferior derecha con interactividad */}
             <div className="flex space-x-2 items-end pb-8 pr-12">
-              <img
-                src="https://placehold.co/80x60/8B4513/FFFFFF?text=Thumb1"
-                alt="Thumbnail 1"
-                className="w-20 h-15 object-cover rounded-md border-2 border-chachapoyas-brown-reddish"
-              />
-              <img
-                src="https://placehold.co/80x60/A0522D/FFFFFF?text=Thumb2"
-                alt="Thumbnail 2"
-                className="w-20 h-15 object-cover rounded-md border-2 border-chachapoyas-brown-reddish"
-              />
+              {bannerImages.map((imgSrc, idx) => (
+                <img
+                  key={idx}
+                  src={imgSrc} // Usando las imágenes reales como miniaturas
+                  alt={`Thumbnail ${idx + 1}`}
+                  className={`w-20 h-15 object-cover rounded-md cursor-pointer transition-all duration-300 ${
+                    idx === currentBannerIndex
+                      ? "border-2 border-chachapoyas-golden scale-105" // Borde dorado para la activa
+                      : "border-2 border-transparent hover:border-chachapoyas-brown-reddish/50" // Efecto hover para las inactivas
+                  }`}
+                  onClick={() => setCurrentBannerIndex(idx)} // Cambiar el banner al hacer clic
+                />
+              ))}
               <span className="text-chachapoyas-beige-light font-barlow text-lg self-center mb-1">
-                2-3
+                {currentBannerIndex + 1}-{bannerImages.length}
               </span>
             </div>
           </div>
