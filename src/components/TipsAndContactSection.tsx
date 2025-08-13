@@ -50,7 +50,7 @@ const TipsAndContactSection = () => {
                 className="w-80 h-20 object-contain"
               />
               <h2 className="text-4xl font-bold text-chachapoyas-brown-dark mx-8 font-barlow whitespace-nowrap">
-                VIAJE A UN MUNDO DE EXPERIENCIAS
+                CONTACTANOS
               </h2>
               <img 
                 src="/src/assets/trama-experiencias.svg" 
