@@ -49,7 +49,7 @@ const ExploreSection = () => {
           {/* Fondo de patrón para esta sección específica */}
           <div
             className="absolute inset-0 opacity-50"
-            style={{ backgroundImage: `url(https://mundochachapoyas.pe/img/TRAMA_2.svg)`, backgroundRepeat: 'repeat', backgroundSize: 'auto 100%' }}
+            style={{ backgroundImage: `url(https://nesweip.com/boceto_larco/imagenes/fondo-noticias.png)`, backgroundRepeat: 'repeat', backgroundSize: 'auto 100%' }}
           ></div>
           <div className="relative z-10"> {/* Contenido sobre el patrón */}
             {/* Título de sección "Explora y descubre" */}
