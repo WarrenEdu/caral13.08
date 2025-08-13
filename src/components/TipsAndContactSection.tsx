@@ -45,7 +45,7 @@ const TipsAndContactSection = () => {
           <div className="max-w-2xl mx-auto">
             <div className="flex items-center justify-center mb-12">
               <img 
-                src="/src/assets/trama-experiencias.svg" 
+                src="https://mundochachapoyas.pe/img/trama_experiencias.svg" 
                 alt="Decoración izquierda" 
                 className="w-80 h-20 object-contain"
               />
@@ -53,7 +53,7 @@ const TipsAndContactSection = () => {
                 CONTACTANOS
               </h2>
               <img 
-                src="/src/assets/trama-experiencias.svg" 
+                src="https://mundochachapoyas.pe/img/trama_experiencias.svg" 
                 alt="Decoración derecha" 
                 className="w-80 h-20 object-contain scale-x-[-1]"
               />
